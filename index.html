@@ -3,1378 +3,1090 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>С Новым 2027 годом, Полина! ✨</title>
-    <!-- Шрифты Google Fonts для тёплой и романтичной типографики -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>С Новым годом, Полинка ✨ · Зелёная книга 1:08:31</title>
+
+    <!-- Шрифты для винтажной киноэстетики 1960-х -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldNight: '#071a14',
+                        emeraldDeep: '#0d2b20',
+                        emeraldMid: '#133a2c',
+                        goldChampagne: '#e6c373',
+                        goldLight: '#f6dfa4',
+                        burgundyWax: '#8b1e2b',
+                        parchment: '#fbf4e4',
+                        inkDark: '#2c1e16'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+                        letter: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Montserrat', 'system-ui', '-apple-system', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
 
     <style>
-        /* =========================================
-           ПАЛИТРА: ТЁПЛАЯ РОМАНТИЧНАЯ ЗИМНЯЯ НОЧЬ
-           ========================================= */
-        :root {
-            --bg-night: #120d1d;
-            --bg-plum: #241432;
-            --bg-wine: #381834;
-            --gold: #f8d57e;
-            --gold-deep: #d4a348;
-            --rose-gold: #f4a7b9;
-            --gold-glow: rgba(248, 213, 126, 0.45);
-            --rose-glow: rgba(244, 167, 185, 0.35);
-            --glass-bg: rgba(255, 248, 240, 0.07);
-            --glass-border: rgba(248, 213, 126, 0.28);
-            --text-main: #fff9f2;
-            --text-muted: #dfd3e3;
-        }
-
-        * {
+        /* Базовый праздничный фон: глубокий хвойно-изумрудный градиент с тёплым золотым сиянием */
+        html, body {
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            font-family: 'Montserrat', sans-serif;
-            color: var(--text-main);
-            background: radial-gradient(circle at 20% 20%, #3a1c3f 0%, transparent 45%),
-                        radial-gradient(circle at 80% 80%, #2c1638 0%, transparent 50%),
-                        linear-gradient(145deg, var(--bg-night) 0%, var(--bg-plum) 52%, var(--bg-wine) 100%);
-            background-attachment: fixed;
-            min-height: 100vh;
+            min-height: 100%;
             overflow-x: hidden;
-            position: relative;
-            line-height: 1.65;
+            background-color: #071a14;
+            background-image:
+                radial-gradient(circle at 20% 15%, rgba(230, 195, 115, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(139, 30, 43, 0.18) 0%, transparent 45%),
+                linear-gradient(160deg, #0b291f 0%, #071a14 52%, #05110d 100%);
+            color: #fbf4e4;
         }
 
-        /* Фоновый Canvas для снега и праздничного салюта */
+        /* Слой снега и фейерверков строго под интерфейсом */
         #bg-canvas {
             position: fixed;
             inset: 0;
             width: 100%;
             height: 100%;
+            z-index: 0;
             pointer-events: none;
-            z-index: 1;
         }
 
-        /* =========================================
-           МЕРЦАЮЩАЯ ГИРЛЯНДА СВЕРХУ
-           ========================================= */
-        .garland {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 48px;
-            display: flex;
-            justify-content: space-around;
-            align-items: flex-start;
-            pointer-events: none;
-            z-index: 20;
-            overflow: hidden;
+        /* Верхняя новогодняя гирлянда */
+        .garland-bulb {
+            animation: twinkle 2.6s ease-in-out infinite;
         }
-
-        .garland::before {
-            content: '';
-            position: absolute;
-            top: -14px;
-            left: -4%;
-            width: 108%;
-            height: 26px;
-            border-bottom: 2px solid rgba(255, 238, 210, 0.2);
-            border-radius: 50%;
+        .garland-bulb:nth-child(even) {
+            animation-delay: 1.3s;
         }
-
-        .bulb {
-            position: relative;
-            width: 11px;
-            height: 17px;
-            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-            margin-top: 9px;
-            animation: twinkle 2.4s infinite ease-in-out alternate;
-        }
-
-        .bulb::before {
-            content: '';
-            position: absolute;
-            top: -4px;
-            left: 2.5px;
-            width: 6px;
-            height: 5px;
-            background: #2b2135;
-            border-radius: 2px;
-        }
-
-        .bulb:nth-child(4n+1) { background: #ffe08a; box-shadow: 0 0 15px #ffe08a; animation-delay: 0s; }
-        .bulb:nth-child(4n+2) { background: #ff8fa3; box-shadow: 0 0 15px #ff8fa3; animation-delay: 0.7s; }
-        .bulb:nth-child(4n+3) { background: #ffd1a9; box-shadow: 0 0 15px #ffd1a9; animation-delay: 1.3s; }
-        .bulb:nth-child(4n+4) { background: #fff3d6; box-shadow: 0 0 15px #fff3d6; animation-delay: 1.9s; }
-
         @keyframes twinkle {
-            0% { opacity: 0.4; transform: scale(0.9); }
-            100% { opacity: 1; transform: scale(1.1); }
+            0%, 100% { opacity: 0.45; transform: scale(0.92); }
+            50% { opacity: 1; transform: scale(1.15); }
         }
 
-        /* =========================================
-           КНОПКА УПРАВЛЕНИЯ ЗВУКОМ
-           ========================================= */
-        .sound-btn {
-            position: fixed;
-            top: 22px;
-            right: 18px;
-            z-index: 50;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: rgba(24, 15, 36, 0.7);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            color: var(--gold);
-            font-size: 1.15rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+        /* Винтажный конверт */
+        .envelope-card {
+            background: linear-gradient(145deg, #f8efd9 0%, #ead8b3 100%);
+            box-shadow:
+                0 22px 55px rgba(0, 0, 0, 0.55),
+                0 0 0 1px rgba(230, 195, 115, 0.45),
+                inset 0 0 28px rgba(139, 98, 42, 0.18);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+        .envelope-card:hover {
+            transform: translateY(-3px);
+            box-shadow:
+                0 26px 65px rgba(0, 0, 0, 0.62),
+                0 0 24px rgba(230, 195, 115, 0.28);
         }
 
-        .sound-btn:hover {
-            transform: scale(1.08);
-            box-shadow: 0 0 18px var(--gold-glow);
+        /* Треугольный клапан конверта */
+        .envelope-flap {
+            clip-path: polygon(0 0, 50% 56%, 100% 0);
+            background: linear-gradient(180deg, #e5cfa3 0%, #f4e7c9 100%);
+            transform-origin: top center;
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .envelope-opened .envelope-flap {
+            transform: rotateX(180deg);
         }
 
-        /* =========================================
-           ОБЩИЕ КОНТЕЙНЕРЫ И СТИЛИ
-           ========================================= */
-        .app-container {
+        /* Сургучная печать */
+        .wax-seal {
+            background: radial-gradient(circle at 35% 30%, #b52a3a 0%, #8b1e2b 55%, #5c1019 100%);
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.45),
+                inset 0 2px 5px rgba(255, 215, 190, 0.35),
+                inset 0 -3px 6px rgba(40, 5, 10, 0.6);
+            transition: transform 0.25s ease;
+        }
+        .wax-seal:hover {
+            transform: translate(-50%, -50%) scale(1.06);
+        }
+
+        /* Покачивание при попытке открыть раньше Нового года */
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            20% { transform: translateX(-7px) rotate(-1.5deg); }
+            40% { transform: translateX(7px) rotate(1.5deg); }
+            60% { transform: translateX(-5px) rotate(-1deg); }
+            80% { transform: translateX(5px) rotate(1deg); }
+        }
+        .shake-envelope {
+            animation: gentleShake 0.55s ease-in-out;
+        }
+
+        /* Золотая кинорамка для видео момента */
+        .cinema-frame {
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.65),
+                0 0 0 1px rgba(230, 195, 115, 0.45),
+                0 0 32px rgba(230, 195, 115, 0.12);
+        }
+
+        /* Пергаментное письмо */
+        .parchment-paper {
+            background: linear-gradient(165deg, #fdf8ec 0%, #f5e8cc 100%);
+            box-shadow:
+                0 18px 45px rgba(0, 0, 0, 0.45),
+                inset 0 0 40px rgba(155, 114, 52, 0.16);
+        }
+
+        /* 3D-переворот карточек пожеланий */
+        .flip-card {
+            perspective: 1000px;
+            min-height: 185px;
+        }
+        .flip-card-inner {
             position: relative;
-            z-index: 10;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 64px 16px 44px;
-        }
-
-        .screen {
-            width: 100%;
-            max-width: 780px;
-            display: none;
-            opacity: 0;
-            transform: translateY(22px);
-            transition: opacity 0.65s ease, transform 0.65s ease;
-        }
-
-        .screen.active {
-            display: block;
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .handwriting {
-            font-family: 'Caveat', cursive;
-            font-weight: 700;
-        }
-
-        .gold-text {
-            background: linear-gradient(135deg, #fff6db 0%, #f8d57e 45%, #f4a7b9 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 28px rgba(248, 213, 126, 0.22);
-        }
-
-        .glass-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid var(--glass-border);
-            border-radius: 26px;
-            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-        }
-
-        /* =========================================
-           ЭКРАН 1: ИНТРО С ПОДАРКОМ И ТАЙМЕРОМ
-           ========================================= */
-        .intro-card {
-            padding: 38px 26px 34px;
-            text-align: center;
-            max-width: 580px;
-            margin: 0 auto;
-        }
-
-        .intro-badge {
-            display: inline-block;
-            padding: 5px 14px;
-            border-radius: 20px;
-            background: rgba(244, 167, 185, 0.14);
-            border: 1px solid rgba(244, 167, 185, 0.35);
-            color: var(--rose-gold);
-            font-size: 0.78rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            margin-bottom: 14px;
-        }
-
-        .intro-title {
-            font-size: clamp(2.6rem, 7vw, 4rem);
-            line-height: 1.05;
-            margin-bottom: 10px;
-        }
-
-        .intro-subtitle {
-            color: var(--text-muted);
-            font-size: 0.98rem;
-            font-weight: 300;
-            margin-bottom: 26px;
-        }
-
-        /* Обратный отсчёт до 1 января 2027 */
-        .countdown-box {
-            background: rgba(14, 9, 24, 0.42);
-            border: 1px solid rgba(248, 213, 126, 0.2);
-            border-radius: 20px;
-            padding: 16px 14px;
-            margin-bottom: 32px;
-        }
-
-        .countdown-label {
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 1.8px;
-            color: var(--gold);
-            margin-bottom: 12px;
-        }
-
-        .countdown-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-        }
-
-        .time-unit {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(248, 213, 126, 0.16);
-            border-radius: 14px;
-            padding: 10px 4px;
-        }
-
-        .time-num {
-            font-size: clamp(1.4rem, 4vw, 1.95rem);
-            font-weight: 700;
-            color: #fff;
-            line-height: 1.1;
-        }
-
-        .time-text {
-            font-size: 0.68rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            margin-top: 4px;
-        }
-
-        /* Анимированная подарочная коробка */
-        .gift-stage {
-            height: 195px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            position: relative;
-            margin-bottom: 12px;
-        }
-
-        .gift-box {
-            position: relative;
-            width: 148px;
-            height: 118px;
-            animation: giftFloat 2.2s infinite ease-in-out;
-            transition: transform 0.3s ease;
-        }
-
-        .gift-box:hover {
-            transform: scale(1.07);
-        }
-
-        @keyframes giftFloat {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            30% { transform: translateY(-9px) rotate(-2deg); }
-            65% { transform: translateY(-4px) rotate(2deg); }
-        }
-
-        .gift-body {
-            position: absolute;
-            bottom: 0;
-            left: 5px;
-            width: 138px;
-            height: 100px;
-            background: linear-gradient(135deg, #c9184a 0%, #7a0f32 100%);
-            border-radius: 12px;
-            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5), inset 0 0 18px rgba(255, 210, 220, 0.18);
-        }
-
-        .gift-body::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 24px;
-            height: 100%;
-            background: linear-gradient(90deg, #d4a348, #fff2bf, #d4a348);
-        }
-
-        .gift-lid {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 148px;
-            height: 34px;
-            background: linear-gradient(135deg, #ff5c8a 0%, #a4133c 100%);
-            border-radius: 9px;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-            z-index: 2;
-            transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.65s ease;
-        }
-
-        .gift-lid::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 24px;
-            height: 100%;
-            background: linear-gradient(90deg, #d4a348, #fff2bf, #d4a348);
-        }
-
-        .gift-bow {
-            position: absolute;
-            top: -25px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 74px;
-            height: 28px;
-        }
-
-        .gift-bow::before,
-        .gift-bow::after {
-            content: '';
-            position: absolute;
-            width: 35px;
-            height: 26px;
-            border: 5.5px solid #f8d57e;
-            border-radius: 50% 50% 0 50%;
-            transform: rotate(-20deg);
-            box-shadow: 0 0 14px var(--gold-glow);
-        }
-
-        .gift-bow::after {
-            right: 0;
-            border-radius: 50% 50% 50% 0;
-            transform: rotate(20deg);
-        }
-
-        .gift-glow {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 170px;
-            height: 170px;
-            transform: translate(-50%, -50%) scale(0.5);
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(248, 213, 126, 0.7) 0%, rgba(244, 167, 185, 0.25) 45%, transparent 72%);
-            opacity: 0;
-            transition: all 0.75s ease;
-            pointer-events: none;
-        }
-
-        .gift-box.opening {
-            animation: none;
-        }
-
-        .gift-box.opening .gift-lid {
-            transform: translateY(-96px) rotate(-18deg) scale(1.06);
-            opacity: 0;
-        }
-
-        .gift-box.opening .gift-glow {
-            opacity: 1;
-            transform: translate(-50%, -50%) scale(1.7);
-        }
-
-        .tap-hint {
-            font-size: 0.88rem;
-            color: var(--gold);
-            opacity: 0.9;
-            animation: pulseText 2s infinite ease-in-out;
-        }
-
-        @keyframes pulseText {
-            0%, 100% { opacity: 0.65; }
-            50% { opacity: 1; }
-        }
-
-        /* =========================================
-           ЭКРАН 2: ГЛАВНАЯ СТРАНИЦА ДЛЯ ПОЛИНЫ
-           ========================================= */
-        .main-card {
-            padding: 36px 28px 34px;
-        }
-
-        .portrait-section {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        /* Красивая светящаяся рамка для прозрачного PNG */
-        .portrait-wrap {
-            position: relative;
-            margin-bottom: 16px;
-        }
-
-        .portrait-ring {
-            width: 176px;
-            height: 176px;
-            border-radius: 50%;
-            padding: 5px;
-            background: linear-gradient(135deg, #fff5d6, #f8d57e, #f4a7b9, #d4a348);
-            box-shadow: 0 0 38px rgba(248, 213, 126, 0.35), 0 0 22px rgba(244, 167, 185, 0.25);
-            position: relative;
-        }
-
-        .portrait-inner {
             width: 100%;
             height: 100%;
-            border-radius: 50%;
-            overflow: hidden;
-            /* Мягкий тёплый фон под прозрачным PNG */
-            background: radial-gradient(circle at 50% 35%, #4a234e 0%, #241432 70%, #150c21 100%);
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            position: relative;
+            min-height: 185px;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
         }
-
-        .portrait-inner img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center top;
-            display: block;
-            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
         }
-
-        .portrait-fallback {
-            width: 100%;
-            height: 100%;
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #5e2750 0%, #9b3668 50%, #e07a94 100%);
-            color: #fff;
-        }
-
-        .portrait-fallback-letter {
-            font-family: 'Caveat', cursive;
-            font-size: 4rem;
-            line-height: 1;
-        }
-
-        .upload-preview-btn {
-            margin-top: 12px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 7px 15px;
-            font-size: 0.78rem;
-            color: var(--gold);
-            background: rgba(248, 213, 126, 0.1);
-            border: 1px solid rgba(248, 213, 126, 0.32);
-            border-radius: 20px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-
-        .upload-preview-btn:hover {
-            background: rgba(248, 213, 126, 0.22);
-            transform: translateY(-1px);
-        }
-
-        .main-title {
-            font-size: clamp(2.4rem, 6.5vw, 3.4rem);
-            line-height: 1.08;
-            margin-bottom: 12px;
-        }
-
-        .main-lead {
-            max-width: 580px;
-            color: #efe7f3;
-            font-size: 0.98rem;
-            font-weight: 300;
-        }
-
-        /* =========================================
-           НОВОГОДНЯЯ ПОЛКА ДЛЯ ПОЛИНЫ
-           ========================================= */
-        .shelf-section {
-            margin-top: 34px;
-        }
-
-        .shelf-title {
-            text-align: center;
-            font-size: 2.1rem;
-            margin-bottom: 6px;
-        }
-
-        .shelf-subtitle {
-            text-align: center;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-        }
-
-        .shelf-wrapper {
-            position: relative;
-            padding: 14px 10px 0;
-        }
-
-        .shelf-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 14px;
-            position: relative;
-            z-index: 2;
-            padding-bottom: 14px;
-        }
-
-        .shelf-item {
-            background: rgba(255, 245, 235, 0.06);
-            border: 1px solid rgba(248, 213, 126, 0.24);
-            border-radius: 18px;
-            padding: 18px 10px 15px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .shelf-item:hover {
-            transform: translateY(-10px);
-            background: rgba(248, 213, 126, 0.14);
-            border-color: var(--gold);
-            box-shadow: 0 14px 26px rgba(0, 0, 0, 0.38), 0 0 20px var(--gold-glow);
-        }
-
-        .shelf-emoji {
-            font-size: 2.6rem;
-            margin-bottom: 9px;
-            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
-            transition: transform 0.3s ease;
-        }
-
-        .shelf-item:hover .shelf-emoji {
-            transform: scale(1.12);
-        }
-
-        .shelf-name {
-            font-size: 0.84rem;
-            font-weight: 500;
-            color: #fff;
-            line-height: 1.25;
-        }
-
-        /* Деревянная светящаяся полка */
-        .wooden-ledge {
-            height: 18px;
-            background: linear-gradient(180deg, #c48c5a 0%, #8a5634 55%, #522d16 100%);
-            border-radius: 9px;
-            border-top: 2px solid rgba(248, 213, 126, 0.65);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55), 0 0 18px rgba(248, 213, 126, 0.2);
-            position: relative;
-        }
-
-        /* Нижние кнопки */
-        .footer-actions {
-            margin-top: 28px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
-        }
-
-        .btn-gold {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 12px 24px;
-            border-radius: 30px;
-            background: linear-gradient(135deg, #f8d57e 0%, #f4a7b9 100%);
-            border: none;
-            color: #1f1129;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.28s ease;
-            box-shadow: 0 6px 20px rgba(248, 213, 126, 0.3);
-        }
-
-        .btn-gold:hover {
-            transform: translateY(-2px) scale(1.03);
-            box-shadow: 0 10px 26px rgba(248, 213, 126, 0.45);
-        }
-
-        .btn-outline {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 11px 22px;
-            border-radius: 30px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid var(--glass-border);
-            color: var(--text-main);
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.88rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.28s ease;
-        }
-
-        .btn-outline:hover {
-            background: rgba(248, 213, 126, 0.15);
-            border-color: var(--gold);
-            color: var(--gold);
-        }
-
-        /* =========================================
-           МОДАЛЬНЫЕ ОКНА
-           ========================================= */
-        .modal-overlay {
-            position: fixed;
+        .flip-face {
+            position: absolute;
             inset: 0;
-            background: rgba(10, 6, 18, 0.8);
-            backdrop-filter: blur(9px);
-            -webkit-backdrop-filter: blur(9px);
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 18px;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.35s ease;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-back {
+            transform: rotateY(180deg);
         }
 
-        .modal-overlay.open {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .modal-box {
-            width: 100%;
-            max-width: 470px;
-            max-height: 88vh;
-            overflow-y: auto;
-            padding: 32px 24px 26px;
-            text-align: center;
-            position: relative;
-            transform: scale(0.92) translateY(16px);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-            background: linear-gradient(155deg, rgba(38, 20, 52, 0.96), rgba(22, 12, 34, 0.97));
-        }
-
-        .modal-overlay.open .modal-box {
-            transform: scale(1) translateY(0);
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 14px;
-            right: 16px;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            background: rgba(255, 255, 255, 0.07);
-            color: #fff;
-            font-size: 1.25rem;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-
-        .modal-close:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: rotate(90deg);
-        }
-
-        .modal-icon {
-            font-size: 3.4rem;
-            margin-bottom: 10px;
-            display: inline-block;
-        }
-
-        .modal-title {
-            font-size: 2.15rem;
-            line-height: 1.1;
-            margin-bottom: 14px;
-        }
-
-        .modal-text {
-            color: #f1e8f5;
-            font-size: 0.95rem;
-            line-height: 1.7;
-            margin-bottom: 22px;
-        }
-
-        /* Тёплое письмо */
-        .letter-paper {
-            background: rgba(255, 248, 238, 0.08);
-            border: 1px solid rgba(248, 213, 126, 0.28);
-            border-radius: 18px;
-            padding: 20px 18px;
-            text-align: left;
-            margin-bottom: 22px;
-            font-size: 0.94rem;
-            line-height: 1.75;
-            color: #fff6ec;
-        }
-
-        .letter-sign {
-            margin-top: 14px;
-            text-align: right;
-            font-family: 'Caveat', cursive;
-            font-size: 1.6rem;
-            color: var(--gold);
-        }
-
-        /* Снежный шар предсказаний */
-        .snow-globe {
-            width: 112px;
-            height: 112px;
-            margin: 0 auto 16px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 28%, #fff6e6 0%, #f4a7b9 38%, #5e2750 100%);
-            box-shadow: 0 0 32px rgba(244, 167, 185, 0.5), inset 0 0 22px rgba(255, 255, 255, 0.55);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.7rem;
-            cursor: pointer;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .snow-globe.shake {
-            animation: globeShake 0.5s ease;
-        }
-
-        @keyframes globeShake {
-            0%, 100% { transform: rotate(0deg) scale(1); }
-            25% { transform: rotate(-10deg) scale(1.08); }
-            50% { transform: rotate(10deg) scale(1.08); }
-            75% { transform: rotate(-6deg) scale(1.04); }
-        }
-
-        .prediction-box {
-            min-height: 76px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(14, 8, 24, 0.45);
-            border: 1px solid rgba(248, 213, 126, 0.28);
-            border-radius: 16px;
-            padding: 14px 16px;
-            margin-bottom: 20px;
-            color: #fff3d1;
-            font-style: italic;
-            font-size: 0.95rem;
-        }
-
-        /* Золотой романтичный купон */
-        .golden-coupon {
-            background: linear-gradient(135deg, #fce297 0%, #f8c17e 50%, #f4a7b9 100%);
-            color: #24112b;
-            border-radius: 18px;
-            padding: 22px 18px;
-            margin-bottom: 22px;
-            border: 2px dashed rgba(36, 17, 43, 0.35);
-            box-shadow: 0 12px 28px rgba(248, 213, 126, 0.3);
-        }
-
-        .coupon-top {
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: 700;
-            opacity: 0.75;
-            margin-bottom: 6px;
-        }
-
-        .coupon-title {
-            font-family: 'Caveat', cursive;
-            font-size: 2.1rem;
-            line-height: 1.05;
-            margin-bottom: 10px;
-        }
-
-        .coupon-desc {
-            font-size: 0.88rem;
-            font-weight: 500;
-            line-height: 1.5;
-        }
-
-        .coupon-meta {
-            margin-top: 14px;
-            padding-top: 10px;
-            border-top: 1px dashed rgba(36, 17, 43, 0.25);
-            font-size: 0.75rem;
-            font-weight: 600;
-            opacity: 0.85;
-        }
-
-        /* =========================================
-           АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ
-           ========================================= */
-        @media (max-width: 640px) {
-            .shelf-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 12px;
-            }
-
-            .main-card {
-                padding: 28px 18px 26px;
-            }
-
-            .intro-card {
-                padding: 30px 18px 26px;
-            }
-
-            .portrait-ring {
-                width: 156px;
-                height: 156px;
-            }
+        /* Плавное появление строк цитаты */
+        .quote-line {
+            transition: opacity 0.65s ease, transform 0.65s ease;
         }
     </style>
 </head>
-<body>
+<body class="font-sans antialiased selection:bg-goldChampagne/30 selection:text-parchment">
 
-    <!-- Фоновый Canvas: мягкий снег и праздничный салют -->
+    <!-- Фоновый canvas со снегом, звёздами и салютом -->
     <canvas id="bg-canvas"></canvas>
 
-    <!-- Новогодняя гирлянда -->
-    <div class="garland" aria-hidden="true">
-        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
-        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
-        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
-        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <!-- Декоративная новогодняя гирлянда сверху -->
+    <div aria-hidden="true" class="fixed top-0 left-0 right-0 z-10 pointer-events-none flex justify-around items-start px-3 pt-1.5 opacity-85">
+        <span class="garland-bulb w-2 h-2 rounded-full bg-goldLight shadow-[0_0_12px_#f6dfa4]"></span>
+        <span class="garland-bulb w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_14px_#fcd34d] mt-1"></span>
+        <span class="garland-bulb w-2 h-2 rounded-full bg-rose-300 shadow-[0_0_12px_#fda4af]"></span>
+        <span class="garland-bulb w-2.5 h-2.5 rounded-full bg-goldChampagne shadow-[0_0_14px_#e6c373] mt-1"></span>
+        <span class="garland-bulb w-2 h-2 rounded-full bg-amber-200 shadow-[0_0_12px_#fde68a]"></span>
+        <span class="garland-bulb w-2.5 h-2.5 rounded-full bg-goldLight shadow-[0_0_14px_#f6dfa4] mt-1"></span>
+        <span class="garland-bulb w-2 h-2 rounded-full bg-rose-300 shadow-[0_0_12px_#fda4af]"></span>
+        <span class="garland-bulb w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_14px_#fcd34d] mt-1"></span>
+        <span class="garland-bulb w-2 h-2 rounded-full bg-goldChampagne shadow-[0_0_12px_#e6c373]"></span>
     </div>
 
-    <!-- Кнопка звука -->
-    <button id="sound-toggle" class="sound-btn" title="Включить / выключить звук" aria-label="Звук">🔊</button>
+    <!-- Плашка скрытого режима предпросмотра (видна только при активации предпросмотра) -->
+    <div id="preview-banner" class="hidden fixed top-4 left-4 z-50 items-center gap-2 px-3 py-2 rounded-full bg-emeraldDeep/90 backdrop-blur-md border border-goldChampagne/45 text-goldLight text-xs font-medium shadow-lg whitespace-nowrap">
+        <span>✨ Предпросмотр</span>
+        <span class="opacity-40">·</span>
+        <button id="exit-preview-btn" type="button" class="underline hover:text-white transition-colors">
+            🔒 Замок
+        </button>
+    </div>
 
-    <main class="app-container">
+    <!-- Верхние кнопки управления справа -->
+    <div class="fixed top-4 right-4 z-50 flex items-center gap-2">
+        <button id="sound-toggle-btn" type="button" aria-label="Включить или выключить зимнюю мелодию"
+            class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-emeraldDeep/85 backdrop-blur-md border border-goldChampagne/35 text-goldLight text-xs font-medium hover:border-goldChampagne transition-all shadow-lg">
+            <span id="sound-icon">🔇</span>
+            <span id="sound-label" class="hidden sm:inline">Мелодия</span>
+        </button>
+        <button id="back-to-envelope-btn" type="button"
+            class="hidden items-center gap-1.5 px-3.5 py-2 rounded-full bg-emeraldDeep/85 backdrop-blur-md border border-goldChampagne/35 text-parchment/90 text-xs font-medium hover:border-goldChampagne hover:text-goldLight transition-all shadow-lg">
+            <span>✉</span>
+            <span class="hidden sm:inline">К конверту</span>
+        </button>
+    </div>
 
-        <!-- =========================================
-             ЭКРАН 1: ИНТРО И РАСПАКОВКА ПОДАРКА
-             ========================================= -->
-        <section id="screen-intro" class="screen active">
-            <div class="glass-card intro-card">
-                <div class="intro-badge">✨ Только для Полинки ✨</div>
-                <h1 class="intro-title handwriting gold-text">С Новым 2027 годом!</h1>
-                <p class="intro-subtitle">У меня есть кое-что особенное, чтобы начать этот год с твоей улыбки 💖</p>
+    <!-- ================================================================
+         ЭКРАН 1: ЗАМОК И ОБРАТНЫЙ ОТСЧЁТ ДО НОВОГО ГОДА ПО МОСКВЕ (МСК)
+    ================================================================= -->
+    <main id="lock-screen" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-16">
+        <div class="w-full max-w-lg flex flex-col items-center text-center">
 
-                <!-- Обратный отсчёт -->
-                <div class="countdown-box">
-                    <div class="countdown-label" id="countdown-label">До Нового 2027 года осталось</div>
-                    <div class="countdown-grid" id="countdown-grid">
-                        <div class="time-unit">
-                            <div class="time-num" id="cd-days">00</div>
-                            <div class="time-text">дней</div>
-                        </div>
-                        <div class="time-unit">
-                            <div class="time-num" id="cd-hours">00</div>
-                            <div class="time-text">часов</div>
-                        </div>
-                        <div class="time-unit">
-                            <div class="time-num" id="cd-mins">00</div>
-                            <div class="time-text">минут</div>
-                        </div>
-                        <div class="time-unit">
-                            <div class="time-num" id="cd-secs">00</div>
-                            <div class="time-text">секунд</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Подарочная коробка -->
-                <div class="gift-stage" onclick="openGift()">
-                    <div class="gift-box" id="gift-box">
-                        <div class="gift-glow"></div>
-                        <div class="gift-lid">
-                            <div class="gift-bow"></div>
-                        </div>
-                        <div class="gift-body"></div>
-                    </div>
-                </div>
-                <p class="tap-hint">Нажми на подарок, чтобы открыть 🎀</p>
+            <!-- Новогодний бейдж -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emeraldMid/70 border border-goldChampagne/40 text-goldLight text-[11px] sm:text-xs uppercase tracking-[0.22em] font-medium mb-4 shadow-md">
+                <span>🎄</span>
+                <span>Новогодний подарок · 2027</span>
             </div>
-        </section>
 
-        <!-- =========================================
-             ЭКРАН 2: ГЛАВНОЕ ПОЗДРАВЛЕНИЕ И ПОЛКА
-             ========================================= -->
-        <section id="screen-main" class="screen">
-            <div class="glass-card main-card">
+            <!-- Заголовок -->
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-parchment leading-tight drop-shadow-md">
+                Для самой любимой <span class="text-goldChampagne italic">Полинки</span>
+            </h1>
+            <p class="mt-2.5 text-sm sm:text-base text-parchment/75 max-w-md">
+                Внутри — особенный момент из фильма «Зелёная книга» и тёплые слова для тебя.
+            </p>
 
-                <!-- Портретная рамка с прозрачным PNG -->
-                <div class="portrait-section">
-                    <div class="portrait-wrap">
-                        <div class="portrait-ring">
-                            <div class="portrait-inner">
-                                <img id="polina-photo" src="./IMG_1465.jpeg" alt="Полина" onerror="showPhotoFallback()">
-                                <div id="photo-fallback" class="portrait-fallback">
-                                    <span class="portrait-fallback-letter">П</span>
-                                    <span style="font-size: 0.78rem; opacity: 0.9;">✨ Полина • 2027 ✨</span>
-                                </div>
-                            </div>
-                        </div>
-                        <label class="upload-preview-btn" title="Примерить локальное фото прямо сейчас">
-                            📷 Загрузить фото для предпросмотра
-                            <input type="file" id="photo-upload" accept="image/*" style="display: none;">
-                        </label>
+            <!-- Блок таймера обратного отсчёта по Москве -->
+            <div id="countdown-panel" class="w-full mt-6 rounded-2xl bg-emeraldDeep/80 backdrop-blur-md border border-goldChampagne/40 px-4 py-5 sm:px-6 shadow-[0_18px_45px_rgba(0,0,0,0.45)]">
+                <p class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-goldLight/90 font-medium mb-3.5">
+                    Открытка откроется ровно в 00:00 по Москве
+                </p>
+
+                <div class="grid grid-cols-4 gap-2 sm:gap-3">
+                    <div class="rounded-xl bg-emeraldNight/70 border border-goldChampagne/30 py-3 px-1">
+                        <div id="cd-days" class="font-serif text-2xl sm:text-4xl font-bold text-parchment leading-none">00</div>
+                        <div id="cd-days-label" class="text-[10px] sm:text-xs text-goldChampagne/85 mt-1.5 uppercase tracking-wider">дней</div>
                     </div>
-
-                    <h2 class="main-title handwriting gold-text">С Новым 2027 годом, Полинка! ✨</h2>
-                    <p class="main-lead">
-                        Пусть эта зимняя ночь станет началом самого нежного, красивого и счастливого года.
-                        Я собрал для тебя маленькую новогоднюю полку с сюрпризами — загляни в каждый из них 💛
-                    </p>
-                </div>
-
-                <!-- Интерактивная новогодняя полка -->
-                <div class="shelf-section">
-                    <h3 class="shelf-title handwriting gold-text">Новогодняя полка для Полины</h3>
-                    <p class="shelf-subtitle">Нажимай на предметы на полке, чтобы открыть сюрпризы</p>
-
-                    <div class="shelf-wrapper">
-                        <div class="shelf-grid">
-                            <div class="shelf-item" onclick="openModal('sweets')">
-                                <span class="shelf-emoji">🍫</span>
-                                <span class="shelf-name">Именные сладости</span>
-                            </div>
-                            <div class="shelf-item" onclick="openModal('globe')">
-                                <span class="shelf-emoji">🔮</span>
-                                <span class="shelf-name">Шар предсказаний</span>
-                            </div>
-                            <div class="shelf-item" onclick="openModal('letter')">
-                                <span class="shelf-emoji">💌</span>
-                                <span class="shelf-name">Тёплое письмо</span>
-                            </div>
-                            <div class="shelf-item" onclick="openModal('coupon')">
-                                <span class="shelf-emoji">🎟️</span>
-                                <span class="shelf-name">Золотой купон</span>
-                            </div>
-                        </div>
-                        <div class="wooden-ledge"></div>
+                    <div class="rounded-xl bg-emeraldNight/70 border border-goldChampagne/30 py-3 px-1">
+                        <div id="cd-hours" class="font-serif text-2xl sm:text-4xl font-bold text-parchment leading-none">00</div>
+                        <div id="cd-hours-label" class="text-[10px] sm:text-xs text-goldChampagne/85 mt-1.5 uppercase tracking-wider">часов</div>
+                    </div>
+                    <div class="rounded-xl bg-emeraldNight/70 border border-goldChampagne/30 py-3 px-1">
+                        <div id="cd-minutes" class="font-serif text-2xl sm:text-4xl font-bold text-parchment leading-none">00</div>
+                        <div id="cd-minutes-label" class="text-[10px] sm:text-xs text-goldChampagne/85 mt-1.5 uppercase tracking-wider">минут</div>
+                    </div>
+                    <div class="rounded-xl bg-emeraldNight/70 border border-goldChampagne/30 py-3 px-1">
+                        <div id="cd-seconds" class="font-serif text-2xl sm:text-4xl font-bold text-goldLight leading-none">00</div>
+                        <div id="cd-seconds-label" class="text-[10px] sm:text-xs text-goldChampagne/85 mt-1.5 uppercase tracking-wider">секунд</div>
                     </div>
                 </div>
 
-                <div class="footer-actions">
-                    <button class="btn-gold" onclick="launchRomanticFireworks()">🎆 Запустить салют</button>
-                    <button class="btn-outline" onclick="replayIntro()">🎁 Открыть подарок ещё раз</button>
-                </div>
-
+                <p id="moscow-clock" class="mt-3.5 text-xs text-parchment/70 tracking-wide">
+                    Сейчас в Москве: вычисляем...
+                </p>
             </div>
-        </section>
 
+            <!-- Винтажный конверт с сургучной печатью -->
+            <div id="envelope" role="button" tabindex="0" aria-label="Новогодний конверт для Полинки"
+                class="envelope-card relative w-full max-w-[350px] sm:max-w-[400px] aspect-[1.5/1] rounded-2xl mt-7 cursor-pointer select-none overflow-hidden">
+                <!-- Верхний клапан -->
+                <div class="envelope-flap absolute inset-x-0 top-0 h-[62%] z-20 border-b border-amber-900/15"></div>
+
+                <!-- Декоративная золотая рамка внутри -->
+                <div class="absolute inset-3 rounded-xl border border-amber-800/20 pointer-events-none z-10"></div>
+
+                <!-- Надпись на конверте -->
+                <div class="absolute bottom-4 inset-x-0 text-center z-10 pointer-events-none">
+                    <span class="font-letter italic text-lg sm:text-xl text-inkDark/80">
+                        Кому: Полинке · 1 января 2027
+                    </span>
+                </div>
+
+                <!-- Сургучная печать с буквой П и замочком -->
+                <div id="wax-seal"
+                    class="wax-seal absolute left-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2 z-30 w-20 h-20 sm:w-24 sm:h-24 rounded-full flex flex-col items-center justify-center border-2 border-goldLight/60">
+                    <span id="seal-lock-icon" class="text-sm sm:text-base leading-none mb-0.5">🔒</span>
+                    <span id="seal-star-icon" class="hidden text-sm sm:text-base leading-none mb-0.5">✨</span>
+                    <span class="font-serif text-3xl sm:text-4xl font-bold text-goldLight leading-none">П</span>
+                </div>
+            </div>
+
+            <!-- Кнопка под конвертом -->
+            <button id="open-card-btn" type="button"
+                class="mt-6 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold tracking-wide transition-all shadow-xl bg-emeraldMid/80 text-parchment/85 border border-goldChampagne/40 hover:border-goldChampagne">
+                🔒 Откроется на Новый год (00:00 МСК)
+            </button>
+
+            <!-- Сообщение при попытке открыть раньше полуночи -->
+            <p id="lock-toast" class="mt-3 min-h-[24px] text-xs sm:text-sm text-goldLight font-medium opacity-0 transition-opacity duration-300">
+                Тсс, Полинка! Подарок запечатан до боя курантов по Москве ✨
+            </p>
+
+            <!-- Скромный футер со скрытой снежинкой для предпросмотра (5 нажатий) -->
+            <footer class="mt-8 text-xs text-parchment/45 flex items-center justify-center gap-1.5">
+                <span>Сделано с любовью</span>
+                <button id="secret-preview-btn" type="button" aria-label="Снежинка"
+                    class="px-1.5 py-0.5 rounded text-parchment/50 hover:text-goldLight transition-colors select-none cursor-pointer">
+                    ❄
+                </button>
+                <span>2027</span>
+            </footer>
+        </div>
     </main>
 
-    <!-- =========================================
-         МОДАЛЬНОЕ ОКНО
-         ========================================= -->
-    <div class="modal-overlay" id="modal-overlay" onclick="closeModalOnBackdrop(event)">
-        <div class="glass-card modal-box">
-            <button class="modal-close" onclick="closeModal()" aria-label="Закрыть">×</button>
-            <div id="modal-body"></div>
+    <!-- ================================================================
+         ЭКРАН 2: ОТКРЫТАЯ НОВОГОДНЯЯ ОТКРЫТКА + ВИДЕО ИЗ «ЗЕЛЁНОЙ КНИГИ»
+    ================================================================= -->
+    <section id="card-screen" class="hidden relative z-10 min-h-screen px-4 pt-20 pb-20 sm:py-20">
+        <div class="w-full max-w-3xl mx-auto space-y-8 sm:space-y-10">
+
+            <!-- Заголовок открытки -->
+            <header class="text-center pt-4">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emeraldMid/75 border border-goldChampagne/45 text-goldLight text-xs uppercase tracking-[0.22em] font-medium mb-4">
+                    <span>🎬</span>
+                    <span>Зелёная книга · 1:08:31</span>
+                </div>
+                <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-parchment leading-tight">
+                    С Новым 2027 годом, <span class="text-goldChampagne italic">Полинка!</span>
+                </h2>
+                <p class="mt-3 text-sm sm:text-base text-parchment/80 max-w-xl mx-auto">
+                    В этом фильме есть один момент, в котором сказано именно то, что я хочу сказать тебе в эту новогоднюю ночь.
+                </p>
+            </header>
+
+            <!-- БЛОК 1: НАСТОЯЩЕЕ ВИДЕО МОМЕНТА ИЗ ФИЛЬМА -->
+            <div class="rounded-3xl bg-emeraldDeep/85 backdrop-blur-md border border-goldChampagne/40 p-4 sm:p-6 shadow-2xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+                        <span class="text-xs sm:text-sm font-medium text-goldLight uppercase tracking-wider">
+                            Сцена письма · 01:08:31
+                        </span>
+                    </div>
+                    <a id="youtube-direct-link"
+                        href="https://vkvideo.ru/video-235646720_456241214"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-xs text-parchment/70 hover:text-goldLight font-serif italic transition-colors">
+                        «Зелёная книга» (2018) ↗
+                    </a>
+                </div>
+
+                <!-- Контейнер плеера 16:9 -->
+                <div class="cinema-frame relative w-full aspect-video rounded-2xl overflow-hidden bg-emeraldNight">
+                    <!-- HTML5-плеер (автоматически подхватит moment.mp4, если файл лежит рядом) -->
+                    <video id="local-video" class="hidden w-full h-full object-contain bg-black" controls playsinline preload="metadata"></video>
+
+                    <!-- Кинообложка с кнопкой воспроизведения -->
+                    <button id="video-poster" type="button" aria-label="Включить момент из фильма"
+                        class="group relative w-full h-full block cursor-pointer focus:outline-none">
+                        <img src="https://i.ytimg.com/vi/a3KCf0AQ8H8/hqdefault.jpg"
+                            alt="Кадр из фильма Зелёная книга"
+                            onerror="this.style.display='none'"
+                            class="w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-emeraldNight/90 via-emeraldNight/30 to-emeraldNight/40"></div>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
+                            <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-goldChampagne to-goldLight text-emeraldNight flex items-center justify-center shadow-[0_0_35px_rgba(230,195,115,0.65)] group-hover:scale-110 transition-transform duration-300">
+                                <svg class="w-7 h-7 sm:w-8 sm:h-8 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </span>
+                            <span class="mt-3 font-serif italic text-base sm:text-lg text-parchment drop-shadow">
+                                Смотреть момент · 1:08:31
+                            </span>
+                        </div>
+                    </button>
+
+                    <!-- Встроенный видеоплеер (VK Видео / YouTube) -->
+                    <iframe id="video-iframe"
+                        class="hidden w-full h-full"
+                        src=""
+                        title="Зелёная книга — сцена письма"
+                        frameborder="0"
+                        allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <!-- Аккуратные переключатели плеера -->
+                <div class="mt-4 flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                    <button id="btn-scene-vk" type="button"
+                        class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-goldChampagne text-emeraldNight shadow hover:bg-goldLight transition-all">
+                        ✨ Сцена письма (VK)
+                    </button>
+                    <button id="btn-scene-yt" type="button"
+                        class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-emeraldMid/80 text-parchment border border-goldChampagne/30 hover:border-goldChampagne transition-all">
+                        🎬 YouTube · 1:08:31
+                    </button>
+                </div>
+            </div>
+
+            <!-- БЛОК 2: ВИНТАЖНОЕ ПИСЬМО НА ПЕРГАМЕНТЕ -->
+            <article class="parchment-paper relative rounded-3xl p-6 sm:p-10 text-inkDark border border-goldChampagne/50">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-amber-900/15">
+                    <span class="font-serif italic text-xl sm:text-2xl font-semibold text-burgundyWax">
+                        Дорогая Полинка,
+                    </span>
+                    <button id="replay-quote-btn" type="button"
+                        class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-amber-900/10 text-inkDark/80 hover:bg-amber-900/20 transition-all">
+                        ↻ Повторить
+                    </button>
+                </div>
+
+                <!-- Строки цитаты -->
+                <div id="quote-container" class="font-letter italic text-xl sm:text-2xl md:text-[26px] leading-relaxed text-inkDark space-y-2.5">
+                </div>
+
+                <!-- Новогодний постскриптум -->
+                <div class="mt-8 pt-6 border-t border-amber-900/15">
+                    <p class="font-letter text-lg sm:text-xl text-inkDark/90 leading-relaxed">
+                        <strong class="text-burgundyWax font-semibold">P.S.</strong>
+                        Полинка, спасибо тебе за тепло, улыбки и каждый счастливый день рядом. Пусть 2027 год принесёт нам ещё больше уютных вечеров, смеха, путешествий и моментов, которые захочется пересматривать снова и снова. С Новым годом! ❤️
+                    </p>
+                </div>
+            </article>
+
+            <!-- БЛОК 3: 4 ИНТЕРАКТИВНЫЕ КАРТОЧКИ ПОЖЕЛАНИЙ -->
+            <div>
+                <h3 class="font-serif text-2xl sm:text-3xl text-center text-parchment mb-2">
+                    Четыре новогодних пожелания для тебя
+                </h3>
+                <p class="text-center text-xs sm:text-sm text-parchment/65 mb-6">
+                    Нажми на каждую карточку, чтобы открыть её ✨
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Карточка 1 -->
+                    <div class="flip-card cursor-pointer" tabindex="0" role="button" aria-label="Открыть пожелание 1">
+                        <div class="flip-card-inner">
+                            <div class="flip-face rounded-2xl bg-emeraldDeep/85 border border-goldChampagne/40 p-6 flex flex-col items-center justify-center text-center shadow-lg">
+                                <span class="text-3xl mb-2">✨</span>
+                                <span class="font-serif text-xl text-goldLight">Исполнения мечт</span>
+                                <span class="text-xs text-parchment/55 mt-2">Нажми, чтобы перевернуть</span>
+                            </div>
+                            <div class="flip-face flip-back rounded-2xl bg-parchment text-inkDark border border-goldChampagne p-6 flex flex-col items-center justify-center text-center shadow-lg">
+                                <p class="font-letter text-lg sm:text-xl leading-snug">
+                                    Пусть в 2027 году всё, о чём ты тихо мечтаешь под бой курантов, обязательно сбудется легко и красиво.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 2 -->
+                    <div class="flip-card cursor-pointer" tabindex="0" role="button" aria-label="Открыть пожелание 2">
+                        <div class="flip-card-inner">
+                            <div class="flip-face rounded-2xl bg-emeraldDeep/85 border border-goldChampagne/40 p-6 flex flex-col items-center justify-center text-center shadow-lg">
+                                <span class="text-3xl mb-2">❄️</span>
+                                <span class="font-serif text-xl text-goldLight">Тепла и уюта</span>
+                                <span class="text-xs text-parchment/55 mt-2">Нажми, чтобы перевернуть</span>
+                            </div>
+                            <div class="flip-face flip-back rounded-2xl bg-parchment text-inkDark border border-goldChampagne p-6 flex flex-col items-center justify-center text-center shadow-lg">
+                                <p class="font-letter text-lg sm:text-xl leading-snug">
+                                    Пусть даже в самые морозные дни тебе всегда будет тепло — от заботы, объятий и ощущения, что тебя очень любят.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 3 -->
+                    <div class="flip-card cursor-pointer" tabindex="0" role="button" aria-label="Открыть пожелание 3">
+                        <div class="flip-card-inner">
+                            <div class="flip-face rounded-2xl bg-emeraldDeep/85 border border-goldChampagne/40 p-6 flex flex-col items-center justify-center text-center shadow-lg">
+                                <span class="text-3xl mb-2">🥂</span>
+                                <span class="font-serif text-xl text-goldLight">Искренних улыбок</span>
+                                <span class="text-xs text-parchment/55 mt-2">Нажми, чтобы перевернуть</span>
+                            </div>
+                            <div class="flip-face flip-back rounded-2xl bg-parchment text-inkDark border border-goldChampagne p-6 flex flex-col items-center justify-center text-center shadow-lg">
+                                <p class="font-letter text-lg sm:text-xl leading-snug">
+                                    Пусть поводов смеяться и сиять в новом году будет бесконечное множество — твоя улыбка делает мир светлее.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 4 -->
+                    <div class="flip-card cursor-pointer" tabindex="0" role="button" aria-label="Открыть пожелание 4">
+                        <div class="flip-card-inner">
+                            <div class="flip-face rounded-2xl bg-emeraldDeep/85 border border-goldChampagne/40 p-6 flex flex-col items-center justify-center text-center shadow-lg">
+                                <span class="text-3xl mb-2">❤️</span>
+                                <span class="font-serif text-xl text-goldLight">Всегда рядом</span>
+                                <span class="text-xs text-parchment/55 mt-2">Нажми, чтобы перевернуть</span>
+                            </div>
+                            <div class="flip-face flip-back rounded-2xl bg-parchment text-inkDark border border-goldChampagne p-6 flex flex-col items-center justify-center text-center shadow-lg">
+                                <p class="font-letter text-lg sm:text-xl leading-snug">
+                                    В любой день нового года помни: я рядом, я горжусь тобой и люблю тебя всё сильнее с каждым днём.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ФИНАЛЬНАЯ КНОПКА САЛЮТА -->
+            <div class="text-center pt-4 pb-10">
+                <button id="fireworks-btn" type="button"
+                    class="px-8 py-4 rounded-full font-semibold text-sm sm:text-base text-emeraldNight bg-gradient-to-r from-goldChampagne via-goldLight to-goldChampagne shadow-[0_10px_35px_rgba(230,195,115,0.4)] hover:scale-105 active:scale-95 transition-transform">
+                    🎆 Зажечь новогоднее чудо ✨
+                </button>
+            </div>
         </div>
-    </div>
+    </section>
 
     <script>
-        /* =========================================
-           РОМАНТИЧНЫЕ ПРЕДСКАЗАНИЯ НА 2027 ГОД
-           ========================================= */
-        const PREDICTIONS = [
-            'В 2027 году нас ждёт незабываемое путешествие, из которого мы привезём сотни счастливых фото ✈️💖',
-            'Этой зимой случится вечер, настолько уютный и тёплый, что он станет твоим любимым воспоминанием ❄️☕',
-            'В 2027 году твоя самая заветная мечта начнёт сбываться быстрее, чем ты ожидаешь ✨🌸',
-            'Тебя ждёт море цветов, нежных объятий и приятных сюрпризов без всякого повода 💐💛',
-            'Весной 2027 года в твоей жизни появится повод для искренней гордости и сияющих глаз 🌟💫',
-            'Лето 2027 года подарит нам самые красивые закаты, смех до утра и абсолютную лёгкость 🌅❤️',
-            'В новом году каждый твой день будет наполнен заботой, теплом и ощущением, как сильно тебя любят 💞✨'
-        ];
+        (function () {
+            'use strict';
 
-        let soundEnabled = true;
-        let audioCtx = null;
-        let isOpening = false;
+            /* ============================================================
+               1. НАСТРОЙКИ ТАЙМЕРА (СТРОГО НОВЫЙ ГОД 2027 ПО МОСКВЕ, UTC+3)
+               2027-01-01 00:00:00 МСК === 2026-12-31 21:00:00 UTC
+            ============================================================ */
+            const TARGET_NEW_YEAR_UTC = Date.UTC(2026, 11, 31, 21, 0, 0);
 
-        /* =========================================
-           WEB AUDIO API: НЕЖНАЯ НОВОГОДНЯЯ МЕЛОДИЯ
-           ========================================= */
-        function ensureAudio() {
-            if (!audioCtx) {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (AudioCtx) audioCtx = new AudioCtx();
-            }
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-        }
+            /* ============================================================
+               2. МЯГКИЙ ЗИМНИЙ ЗВУК (WEB AUDIO API, БЕЗ ВНЕШНИХ ФАЙЛОВ)
+            ============================================================ */
+            const soundEngine = {
+                ctx: null,
+                isPlaying: false,
+                intervalId: null,
+                step: 0,
+                melody: [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46, 523.25, 659.25, 783.99, 1046.5],
 
-        function playNote(freq, duration, delay = 0, volume = 0.06, type = 'sine') {
-            if (!soundEnabled) return;
-            try {
-                ensureAudio();
-                if (!audioCtx) return;
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = type;
-                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                ensureCtx() {
+                    if (!this.ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (AudioCtx) this.ctx = new AudioCtx();
+                    }
+                    if (this.ctx && this.ctx.state === 'suspended') {
+                        this.ctx.resume().catch(() => {});
+                    }
+                },
 
-                gain.gain.setValueAtTime(0.001, audioCtx.currentTime + delay);
-                gain.gain.exponentialRampToValueAtTime(volume, audioCtx.currentTime + delay + 0.03);
-                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + delay + duration);
+                playNote(freq, duration = 0.9, volume = 0.04, delay = 0) {
+                    try {
+                        this.ensureCtx();
+                        if (!this.ctx) return;
+                        const now = this.ctx.currentTime + delay;
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now);
+                        gain.gain.setValueAtTime(0.0001, now);
+                        gain.gain.exponentialRampToValueAtTime(volume, now + 0.04);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + duration + 0.05);
+                    } catch (e) {
+                        // Игнорируем ограничения автовоспроизведения браузера
+                    }
+                },
 
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start(audioCtx.currentTime + delay);
-                osc.stop(audioCtx.currentTime + delay + duration);
-            } catch (e) {
-                // Игнорируем ограничения браузера
-            }
-        }
+                playChord() {
+                    [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+                        this.playNote(f, 1.4, 0.035, idx * 0.08);
+                    });
+                },
 
-        function playUnboxingMelody() {
-            // Мягкая музыкальная шкатулка
-            const melody = [
-                { f: 523.25, t: 0.00 },
-                { f: 659.25, t: 0.14 },
-                { f: 783.99, t: 0.28 },
-                { f: 987.77, t: 0.42 },
-                { f: 1046.50, t: 0.58 },
-                { f: 783.99, t: 0.76 },
-                { f: 1046.50, t: 0.92 }
-            ];
-            melody.forEach(n => playNote(n.f, 0.8, n.t, 0.06, 'triangle'));
-        }
+                toggleMusic() {
+                    this.ensureCtx();
+                    if (this.isPlaying) {
+                        this.stopMusic();
+                        return false;
+                    }
+                    this.isPlaying = true;
+                    this.playNote(this.melody[this.step % this.melody.length], 1.1, 0.03);
+                    this.step++;
+                    this.intervalId = setInterval(() => {
+                        this.playNote(this.melody[this.step % this.melody.length], 1.1, 0.03);
+                        this.step++;
+                    }, 950);
+                    return true;
+                },
 
-        function playSparkleChime() {
-            [880, 1108.73, 1318.51, 1760].forEach((f, i) => {
-                playNote(f, 0.45, i * 0.065, 0.045, 'sine');
-            });
-        }
-
-        document.getElementById('sound-toggle').addEventListener('click', function () {
-            soundEnabled = !soundEnabled;
-            this.textContent = soundEnabled ? '🔊' : '🔇';
-            if (soundEnabled) playNote(659.25, 0.25, 0, 0.05, 'sine');
-        });
-
-        /* =========================================
-           ТАЙМЕР ДО 1 ЯНВАРЯ 2027 ГОДА
-           ========================================= */
-        function updateCountdown() {
-            const target = new Date('2027-01-01T00:00:00').getTime();
-            const diff = target - Date.now();
-
-            if (diff <= 0) {
-                document.getElementById('countdown-label').textContent = '🎉 С Новым 2027 годом, любимая! 🎉';
-                document.getElementById('countdown-grid').style.display = 'none';
-                return;
-            }
-
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            const mins = Math.floor((diff / (1000 * 60)) % 60);
-            const secs = Math.floor((diff / 1000) % 60);
-
-            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-            document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
-            document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
-        }
-
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
-
-        /* =========================================
-           ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ И РАСПАКОВКА
-           ========================================= */
-        function showScreen(id) {
-            document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
-            const target = document.getElementById(id);
-            if (target) {
-                setTimeout(() => target.classList.add('active'), 30);
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function openGift() {
-            if (isOpening) return;
-            isOpening = true;
-
-            document.getElementById('gift-box').classList.add('opening');
-            playUnboxingMelody();
-            launchRomanticFireworks();
-
-            setTimeout(() => {
-                showScreen('screen-main');
-            }, 950);
-        }
-
-        function replayIntro() {
-            closeModal();
-            isOpening = false;
-            document.getElementById('gift-box').classList.remove('opening');
-            showScreen('screen-intro');
-        }
-
-        /* =========================================
-           ОБРАБОТКА ФОТО И ПРЕДПРОСМОТР
-           ========================================= */
-        function showPhotoFallback() {
-            document.getElementById('polina-photo').style.display = 'none';
-            document.getElementById('photo-fallback').style.display = 'flex';
-        }
-
-        document.getElementById('photo-upload').addEventListener('change', function (e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function (ev) {
-                const img = document.getElementById('polina-photo');
-                img.src = ev.target.result;
-                img.style.display = 'block';
-                document.getElementById('photo-fallback').style.display = 'none';
+                stopMusic() {
+                    this.isPlaying = false;
+                    if (this.intervalId) {
+                        clearInterval(this.intervalId);
+                        this.intervalId = null;
+                    }
+                }
             };
-            reader.readAsDataURL(file);
-        });
 
-        /* =========================================
-           МОДАЛЬНЫЕ ОКНА ПОЛКИ СЮРПРИЗОВ
-           ========================================= */
-        function openModal(type) {
-            const body = document.getElementById('modal-body');
+            /* ============================================================
+               3. CANVAS: СНЕГ, ЗОЛОТОЕ БОКЕ И НОВОГОДНИЕ ФЕЙЕРВЕРКИ
+            ============================================================ */
+            const canvas = document.getElementById('bg-canvas');
+            const ctx = canvas.getContext('2d');
+            let W = window.innerWidth;
+            let H = window.innerHeight;
+            const snowflakes = [];
+            const sparks = [];
 
-            if (type === 'sweets') {
-                playSparkleChime();
-                body.innerHTML = `
-                    <span class="modal-icon">🍫</span>
-                    <h3 class="modal-title handwriting gold-text">Именные сладости</h3>
-                    <p class="modal-text">
-                        Для самой сладкой девушки — особенные шоколадки, сделанные специально для тебя:
-                        именной <strong>Kinder Chocolate</strong> с твоим фото и молочный шоколад
-                        <strong>«Алёнка — Полинка»</strong>! ✨<br><br>
-                        Они уже ждут тебя в реальности, чтобы сделать этот Новый год ещё вкуснее и нежнее 💖
-                    </p>
-                    <button class="btn-gold" onclick="closeModal()">Ммм, обожаю! 🍫</button>
-                `;
-            } else if (type === 'globe') {
-                playSparkleChime();
-                const pred = getRandomPrediction();
-                body.innerHTML = `
-                    <div class="snow-globe shake" id="snow-globe" onclick="rollPrediction()">🔮</div>
-                    <h3 class="modal-title handwriting gold-text">Шар предсказаний 2027</h3>
-                    <div class="prediction-box" id="prediction-box">${pred}</div>
-                    <button class="btn-gold" onclick="rollPrediction()">✨ Встряхнуть шар</button>
-                `;
-            } else if (type === 'letter') {
-                playUnboxingMelody();
-                body.innerHTML = `
-                    <span class="modal-icon">💌</span>
-                    <h3 class="modal-title handwriting gold-text">Тёплое письмо</h3>
-                    <div class="letter-paper">
-                        Моя дорогая Полинка,<br><br>
-                        Спасибо тебе за каждый тёплый день, за твою искреннюю улыбку, нежность и свет, который ты приносишь в мою жизнь. Рядом с тобой даже самые обычные моменты становятся особенными.<br><br>
-                        В наступающем 2027 году я желаю тебе бесконечного счастья, лёгкости, вдохновения и исполнения всех твоих самых красивых желаний. Пусть в твоих глазах всегда горят искорки, а я сделаю всё, чтобы ты чувствовала себя самой любимой каждый день! ✨
-                        <div class="letter-sign">С любовью, твой ❤️</div>
-                    </div>
-                    <button class="btn-gold" onclick="closeModal()">Обнимаю крепко 💛</button>
-                `;
-            } else if (type === 'coupon') {
-                playUnboxingMelody();
-                body.innerHTML = `
-                    <span class="modal-icon">🎟️</span>
-                    <h3 class="modal-title handwriting gold-text">Золотой купон</h3>
-                    <div class="golden-coupon">
-                        <div class="coupon-top">Романтический сертификат • 2027</div>
-                        <div class="coupon-title">Свидание мечты или любое желание</div>
-                        <div class="coupon-desc">
-                            Этот золотой купон даёт тебе право выбрать идеальное свидание, уютный вечер с любимым фильмом и вкусняшками или загадать любое желание — и я с радостью его исполню!
-                        </div>
-                        <div class="coupon-meta">Владелица: Полина • Действует весь 2027 год ✨</div>
-                    </div>
-                    <button class="btn-gold" onclick="closeModal()">Забираю купон! 💖</button>
-                `;
+            function resizeCanvas() {
+                W = canvas.width = window.innerWidth;
+                H = canvas.height = window.innerHeight;
             }
 
-            document.getElementById('modal-overlay').classList.add('open');
-        }
-
-        function getRandomPrediction() {
-            return PREDICTIONS[Math.floor(Math.random() * PREDICTIONS.length)];
-        }
-
-        function rollPrediction() {
-            const globe = document.getElementById('snow-globe');
-            const box = document.getElementById('prediction-box');
-            if (!globe || !box) return;
-
-            playSparkleChime();
-            globe.classList.remove('shake');
-            void globe.offsetWidth;
-            globe.classList.add('shake');
-            box.textContent = getRandomPrediction();
-        }
-
-        function closeModal() {
-            document.getElementById('modal-overlay').classList.remove('open');
-        }
-
-        function closeModalOnBackdrop(e) {
-            if (e.target.id === 'modal-overlay') closeModal();
-        }
-
-        /* =========================================
-           CANVAS: ПАДАЮЩИЙ СНЕГ + САЛЮТ
-           ========================================= */
-        const canvas = document.getElementById('bg-canvas');
-        const ctx = canvas.getContext('2d');
-        let width = 0;
-        let height = 0;
-
-        const snowflakes = [];
-        const fireworks = [];
-        const COLORS = ['#f8d57e', '#f4a7b9', '#ffd1a9', '#ff758f', '#fff3d6', '#e0aaff'];
-
-        function resizeCanvas() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        }
-
-        function initSnow() {
-            snowflakes.length = 0;
-            const count = Math.min(85, Math.floor(window.innerWidth / 14));
-            for (let i = 0; i < count; i++) {
-                snowflakes.push({
-                    x: Math.random() * width,
-                    y: Math.random() * height,
-                    r: Math.random() * 2.5 + 0.9,
-                    vy: Math.random() * 0.85 + 0.3,
-                    vx: Math.random() * 0.5 - 0.25,
-                    alpha: Math.random() * 0.55 + 0.25
-                });
+            function initSnow() {
+                snowflakes.length = 0;
+                const count = Math.min(90, Math.max(40, Math.floor(W / 15)));
+                for (let i = 0; i < count; i++) {
+                    snowflakes.push({
+                        x: Math.random() * W,
+                        y: Math.random() * H,
+                        r: Math.random() * 2.4 + 0.8,
+                        vy: Math.random() * 0.8 + 0.35,
+                        vx: (Math.random() - 0.5) * 0.45,
+                        alpha: Math.random() * 0.55 + 0.25,
+                        gold: Math.random() < 0.22
+                    });
+                }
             }
-        }
 
-        function spawnFirework(x, y) {
-            const count = 40;
-            const mainColor = COLORS[Math.floor(Math.random() * COLORS.length)];
-            for (let i = 0; i < count; i++) {
-                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
-                const speed = Math.random() * 4.4 + 1.6;
-                fireworks.push({
-                    x,
-                    y,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed,
-                    alpha: 1,
-                    decay: Math.random() * 0.014 + 0.012,
-                    color: Math.random() > 0.3 ? mainColor : '#fff8e7',
-                    size: Math.random() * 2.6 + 1.3
-                });
+            function launchBurst(x, y, count = 42) {
+                const palette = ['#f6dfa4', '#e6c373', '#ffffff', '#fda4af', '#fde68a'];
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+                    const speed = Math.random() * 4.8 + 1.8;
+                    sparks.push({
+                        x,
+                        y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        life: 1,
+                        decay: Math.random() * 0.016 + 0.012,
+                        size: Math.random() * 2.5 + 1.4,
+                        color: palette[Math.floor(Math.random() * palette.length)]
+                    });
+                }
             }
-        }
 
-        function launchRomanticFireworks() {
-            for (let i = 0; i < 5; i++) {
+            function animateCanvas() {
+                ctx.clearRect(0, 0, W, H);
+
+                // Снежинки
+                for (let i = 0; i < snowflakes.length; i++) {
+                    const s = snowflakes[i];
+                    s.y += s.vy;
+                    s.x += s.vx + Math.sin(s.y * 0.012) * 0.25;
+
+                    if (s.y > H + 5) {
+                        s.y = -5;
+                        s.x = Math.random() * W;
+                    }
+                    if (s.x > W + 5) s.x = -5;
+                    if (s.x < -5) s.x = W + 5;
+
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = s.gold
+                        ? `rgba(246, 223, 164, ${s.alpha})`
+                        : `rgba(255, 250, 240, ${s.alpha})`;
+                    ctx.fill();
+                }
+
+                // Искры салюта
+                for (let i = sparks.length - 1; i >= 0; i--) {
+                    const p = sparks[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.055; // лёгкая гравитация
+                    p.vx *= 0.985;
+                    p.life -= p.decay;
+
+                    if (p.life <= 0) {
+                        sparks.splice(i, 1);
+                        continue;
+                    }
+                    ctx.globalAlpha = p.life;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+
+                requestAnimationFrame(animateCanvas);
+            }
+
+            /* ============================================================
+               4. ЭЛЕМЕНТЫ ИНТЕРФЕЙСА И ЛОГИКА ЗАМКА ПО МОСКВЕ
+            ============================================================ */
+            const lockScreen = document.getElementById('lock-screen');
+            const cardScreen = document.getElementById('card-screen');
+            const countdownPanel = document.getElementById('countdown-panel');
+            const cdDays = document.getElementById('cd-days');
+            const cdHours = document.getElementById('cd-hours');
+            const cdMinutes = document.getElementById('cd-minutes');
+            const cdSeconds = document.getElementById('cd-seconds');
+            const cdDaysLabel = document.getElementById('cd-days-label');
+            const cdHoursLabel = document.getElementById('cd-hours-label');
+            const cdMinutesLabel = document.getElementById('cd-minutes-label');
+            const cdSecondsLabel = document.getElementById('cd-seconds-label');
+            const moscowClockEl = document.getElementById('moscow-clock');
+            const envelopeEl = document.getElementById('envelope');
+            const openCardBtn = document.getElementById('open-card-btn');
+            const sealLockIcon = document.getElementById('seal-lock-icon');
+            const sealStarIcon = document.getElementById('seal-star-icon');
+            const lockToast = document.getElementById('lock-toast');
+            const previewBanner = document.getElementById('preview-banner');
+            const exitPreviewBtn = document.getElementById('exit-preview-btn');
+            const secretPreviewBtn = document.getElementById('secret-preview-btn');
+            const backToEnvelopeBtn = document.getElementById('back-to-envelope-btn');
+            const soundToggleBtn = document.getElementById('sound-toggle-btn');
+            const soundIcon = document.getElementById('sound-icon');
+            const soundLabel = document.getElementById('sound-label');
+
+            let isUnlockedByTime = Date.now() >= TARGET_NEW_YEAR_UTC;
+            let isPreviewMode = new URLSearchParams(window.location.search).get('preview') === '1';
+            let isCardOpened = false;
+            let toastTimer = null;
+            let secretTaps = 0;
+            let secretTapTimer = null;
+
+            function declOfNum(n, forms) {
+                const abs = Math.abs(n) % 100;
+                const n1 = abs % 10;
+                if (abs > 10 && abs < 20) return forms[2];
+                if (n1 > 1 && n1 < 5) return forms[1];
+                if (n1 === 1) return forms[0];
+                return forms[2];
+            }
+
+            function formatMoscowTime() {
+                try {
+                    return new Intl.DateTimeFormat('ru-RU', {
+                        timeZone: 'Europe/Moscow',
+                        day: '2-digit',
+                        month: '2-digit',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit'
+                    }).format(new Date());
+                } catch (e) {
+                    const msk = new Date(Date.now() + 3 * 3600 * 1000);
+                    return msk.toISOString().replace('T', ' ').slice(0, 19);
+                }
+            }
+
+            function updateLockUI() {
+                const canOpen = isUnlockedByTime || isPreviewMode;
+
+                if (canOpen) {
+                    sealLockIcon.classList.add('hidden');
+                    sealStarIcon.classList.remove('hidden');
+                    openCardBtn.textContent = '✨ Открыть новогоднюю открытку ✨';
+                    openCardBtn.className = 'mt-6 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold tracking-wide transition-all shadow-[0_10px_30px_rgba(230,195,115,0.4)] bg-gradient-to-r from-goldChampagne via-goldLight to-goldChampagne text-emeraldNight hover:scale-105';
+                    if (isUnlockedByTime) {
+                        countdownPanel.classList.add('hidden');
+                    }
+                } else {
+                    sealLockIcon.classList.remove('hidden');
+                    sealStarIcon.classList.add('hidden');
+                    countdownPanel.classList.remove('hidden');
+                    openCardBtn.textContent = '🔒 Откроется на Новый год (00:00 МСК)';
+                    openCardBtn.className = 'mt-6 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold tracking-wide transition-all shadow-xl bg-emeraldMid/80 text-parchment/85 border border-goldChampagne/40 hover:border-goldChampagne';
+                }
+
+                if (isPreviewMode && !isUnlockedByTime) {
+                    previewBanner.classList.remove('hidden');
+                    previewBanner.classList.add('flex');
+                } else {
+                    previewBanner.classList.add('hidden');
+                    previewBanner.classList.remove('flex');
+                }
+            }
+
+            function tickTimer() {
+                moscowClockEl.textContent = `Сейчас в Москве: ${formatMoscowTime()} МСК`;
+
+                const diff = TARGET_NEW_YEAR_UTC - Date.now();
+                if (diff <= 0) {
+                    if (!isUnlockedByTime) {
+                        isUnlockedByTime = true;
+                        updateLockUI();
+                        soundEngine.playChord();
+                        launchBurst(W * 0.5, H * 0.35, 65);
+                    }
+                    return;
+                }
+
+                const days = Math.floor(diff / 86400000);
+                const hours = Math.floor((diff / 3600000) % 24);
+                const minutes = Math.floor((diff / 60000) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                cdDays.textContent = String(days).padStart(2, '0');
+                cdHours.textContent = String(hours).padStart(2, '0');
+                cdMinutes.textContent = String(minutes).padStart(2, '0');
+                cdSeconds.textContent = String(seconds).padStart(2, '0');
+
+                cdDaysLabel.textContent = declOfNum(days, ['день', 'дня', 'дней']);
+                cdHoursLabel.textContent = declOfNum(hours, ['час', 'часа', 'часов']);
+                cdMinutesLabel.textContent = declOfNum(minutes, ['минута', 'минуты', 'минут']);
+                cdSecondsLabel.textContent = declOfNum(seconds, ['секунда', 'секунды', 'секунд']);
+            }
+
+            function showToast(text) {
+                lockToast.textContent = text;
+                lockToast.style.opacity = '1';
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    lockToast.style.opacity = '0';
+                }, 3500);
+            }
+
+            function attemptOpenCard() {
+                if (isCardOpened) return;
+
+                if (!isUnlockedByTime && !isPreviewMode) {
+                    envelopeEl.classList.remove('shake-envelope');
+                    void envelopeEl.offsetWidth;
+                    envelopeEl.classList.add('shake-envelope');
+                    soundEngine.playNote(392, 0.35, 0.03);
+                    showToast('Тсс, Полинка! Подарок запечатан до боя курантов. Откроется ровно в 00:00 по Москве ✨');
+                    return;
+                }
+
+                isCardOpened = true;
+                envelopeEl.classList.add('envelope-opened');
+                soundEngine.playChord();
+
+                const rect = envelopeEl.getBoundingClientRect();
+                launchBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 50);
+
                 setTimeout(() => {
-                    const x = width * (0.2 + Math.random() * 0.6);
-                    const y = height * (0.15 + Math.random() * 0.42);
-                    spawnFirework(x, y);
-                    playNote(580 + Math.random() * 380, 0.22, 0, 0.03, 'sine');
-                }, i * 260);
+                    lockScreen.classList.add('hidden');
+                    cardScreen.classList.remove('hidden');
+                    backToEnvelopeBtn.classList.remove('hidden');
+                    backToEnvelopeBtn.classList.add('flex');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    initVideoPlayer();
+                    renderQuote(true);
+                }, 650);
             }
-        }
 
-        function animate() {
-            ctx.clearRect(0, 0, width, height);
+            function closeCardToEnvelope() {
+                isCardOpened = false;
+                stopVideoPlayback();
+                cardScreen.classList.add('hidden');
+                backToEnvelopeBtn.classList.add('hidden');
+                backToEnvelopeBtn.classList.remove('flex');
+                envelopeEl.classList.remove('envelope-opened');
+                lockScreen.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            }
 
-            // Снежинки
-            for (let i = 0; i < snowflakes.length; i++) {
-                const s = snowflakes[i];
-                s.y += s.vy;
-                s.x += s.vx + Math.sin(s.y * 0.012) * 0.22;
-
-                if (s.y > height + 5) {
-                    s.y = -5;
-                    s.x = Math.random() * width;
+            envelopeEl.addEventListener('click', attemptOpenCard);
+            envelopeEl.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    attemptOpenCard();
                 }
-                if (s.x > width + 5) s.x = -5;
-                if (s.x < -5) s.x = width + 5;
+            });
+            openCardBtn.addEventListener('click', attemptOpenCard);
+            backToEnvelopeBtn.addEventListener('click', closeCardToEnvelope);
 
-                ctx.beginPath();
-                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(255, 248, 240, ${s.alpha})`;
-                ctx.fill();
+            // Скрытый предпросмотр для автора: 5 нажатий на снежинку ❄ внизу
+            secretPreviewBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                secretTaps++;
+                clearTimeout(secretTapTimer);
+                secretTapTimer = setTimeout(() => { secretTaps = 0; }, 2500);
+
+                if (secretTaps >= 5) {
+                    secretTaps = 0;
+                    isPreviewMode = true;
+                    updateLockUI();
+                    launchBurst(e.clientX || W / 2, e.clientY || H - 60, 30);
+                    showToast('Режим предпросмотра включён — теперь можно открыть открытку ✨');
+                }
+            });
+
+            exitPreviewBtn.addEventListener('click', () => {
+                isPreviewMode = false;
+                if (isCardOpened) {
+                    closeCardToEnvelope();
+                }
+                updateLockUI();
+            });
+
+            // Кнопка фоновой музыки
+            function syncSoundButton(playing) {
+                soundIcon.textContent = playing ? '🔊' : '🔇';
+                soundLabel.textContent = playing ? 'Играет' : 'Мелодия';
+            }
+            soundToggleBtn.addEventListener('click', () => {
+                const playing = soundEngine.toggleMusic();
+                syncSoundButton(playing);
+            });
+
+            /* ============================================================
+               5. РЕАЛЬНЫЙ ВИДЕОПЛЕЕР МОМЕНТА («ЗЕЛЁНАЯ КНИГА» · 1:08:31)
+            ============================================================ */
+            const videoIframe = document.getElementById('video-iframe');
+            const localVideo = document.getElementById('local-video');
+            const videoPoster = document.getElementById('video-poster');
+            const ytDirectLink = document.getElementById('youtube-direct-link');
+            const btnSceneVk = document.getElementById('btn-scene-vk');
+            const btnSceneYt = document.getElementById('btn-scene-yt');
+
+            const SCENES = {
+                vk: {
+                    embed: 'https://vkvideo.ru/video_ext.php?oid=-235646720&id=456241214&hd=2',
+                    watch: 'https://vkvideo.ru/video-235646720_456241214'
+                },
+                yt: {
+                    embed: 'https://www.youtube-nocookie.com/embed/a3KCf0AQ8H8?start=53&end=88&rel=0&modestbranding=1',
+                    watch: 'https://www.youtube.com/watch?v=a3KCf0AQ8H8&t=53s'
+                }
+            };
+
+            let currentSceneKey = 'vk';
+            let videoLoadedOnce = false;
+
+            function pauseBgMusicForVideo() {
+                if (soundEngine.isPlaying) {
+                    soundEngine.stopMusic();
+                    syncSoundButton(false);
+                }
             }
 
-            // Частицы салюта
-            for (let i = fireworks.length - 1; i >= 0; i--) {
-                const p = fireworks[i];
-                p.x += p.vx;
-                p.y += p.vy;
-                p.vy += 0.055;
-                p.vx *= 0.985;
-                p.alpha -= p.decay;
+            function highlightSceneBtn(activeBtn) {
+                [btnSceneVk, btnSceneYt].forEach((btn) => {
+                    btn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-emeraldMid/80 text-parchment border border-goldChampagne/30 hover:border-goldChampagne transition-all';
+                });
+                if (activeBtn) {
+                    activeBtn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-goldChampagne text-emeraldNight shadow hover:bg-goldLight transition-all';
+                }
+            }
 
-                if (p.alpha <= 0) {
-                    fireworks.splice(i, 1);
-                    continue;
+            function loadVideoScene(key, autoplay = true) {
+                const scene = SCENES[key];
+                if (!scene) return;
+                currentSceneKey = key;
+                if (autoplay) pauseBgMusicForVideo();
+                if (!localVideo.paused) localVideo.pause();
+                localVideo.classList.add('hidden');
+                videoPoster.classList.add('hidden');
+                videoIframe.classList.remove('hidden');
+                videoIframe.src = scene.embed + (autoplay ? '&autoplay=1' : '');
+                ytDirectLink.href = scene.watch;
+            }
+
+            function stopVideoPlayback() {
+                if (!localVideo.paused) localVideo.pause();
+                if (videoIframe.src) {
+                    videoIframe.src = '';
+                }
+                videoIframe.classList.add('hidden');
+                if (localVideo.classList.contains('hidden')) {
+                    videoPoster.classList.remove('hidden');
+                }
+                videoLoadedOnce = false;
+            }
+
+            async function initVideoPlayer() {
+                if (videoLoadedOnce) return;
+                videoLoadedOnce = true;
+
+                // Если на хостинге рядом с index.html лежит moment.mp4 — включаем его автоматически
+                if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+                    try {
+                        const res = await fetch('./moment.mp4', { method: 'HEAD' });
+                        const type = res.headers.get('content-type') || '';
+                        if (res.ok && type.startsWith('video/')) {
+                            videoPoster.classList.add('hidden');
+                            videoIframe.classList.add('hidden');
+                            localVideo.src = './moment.mp4';
+                            localVideo.classList.remove('hidden');
+                            return;
+                        }
+                    } catch (e) {
+                        // Локального файла нет — показываем обложку для встроенного плеера
+                    }
                 }
 
-                ctx.save();
-                ctx.globalAlpha = p.alpha;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                ctx.fillStyle = p.color;
-                ctx.shadowBlur = 10;
-                ctx.shadowColor = p.color;
-                ctx.fill();
-                ctx.restore();
+                highlightSceneBtn(btnSceneVk);
+                videoPoster.classList.remove('hidden');
+                videoIframe.classList.add('hidden');
             }
 
-            requestAnimationFrame(animate);
-        }
+            videoPoster.addEventListener('click', () => {
+                loadVideoScene(currentSceneKey, true);
+            });
 
-        window.addEventListener('resize', () => {
-            resizeCanvas();
-            initSnow();
-        });
+            btnSceneVk.addEventListener('click', () => {
+                highlightSceneBtn(btnSceneVk);
+                loadVideoScene('vk', true);
+            });
 
-        window.onload = function () {
-            resizeCanvas();
-            initSnow();
-            animate();
-        };
+            btnSceneYt.addEventListener('click', () => {
+                highlightSceneBtn(btnSceneYt);
+                loadVideoScene('yt', true);
+            });
+
+            localVideo.addEventListener('play', pauseBgMusicForVideo);
+
+            /* ============================================================
+               6. ЦИТАТА ИЗ ФИЛЬМА НА ПЕРГАМЕНТЕ
+            ============================================================ */
+            const QUOTE_LINES = [
+                '«Влюбиться в тебя было проще всего на свете.',
+                'Ничто для меня не имеет значения — только ты.',
+                'Пока я дышу, я постоянно думаю об этом.',
+                'Я любил тебя в день нашей первой встречи,',
+                'я люблю тебя сейчас',
+                'и буду любить до конца своих дней.»'
+            ];
+
+            const quoteContainer = document.getElementById('quote-container');
+            const replayQuoteBtn = document.getElementById('replay-quote-btn');
+
+            function renderQuote(animate = false) {
+                quoteContainer.innerHTML = '';
+                QUOTE_LINES.forEach((line, idx) => {
+                    const p = document.createElement('p');
+                    p.textContent = line;
+                    p.className = 'quote-line';
+                    if (animate) {
+                        p.style.opacity = '0';
+                        p.style.transform = 'translateY(8px)';
+                        setTimeout(() => {
+                            p.style.opacity = '1';
+                            p.style.transform = 'translateY(0)';
+                        }, 120 + idx * 240);
+                    }
+                    quoteContainer.appendChild(p);
+                });
+            }
+
+            replayQuoteBtn.addEventListener('click', () => renderQuote(true));
+
+            /* ============================================================
+               7. ИНТЕРАКТИВНЫЕ КАРТОЧКИ ПОЖЕЛАНИЙ И САЛЮТ
+            ============================================================ */
+            document.querySelectorAll('.flip-card').forEach((card) => {
+                const toggle = () => {
+                    card.classList.toggle('flipped');
+                    soundEngine.playNote(659.25, 0.35, 0.025);
+                };
+                card.addEventListener('click', toggle);
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggle();
+                    }
+                });
+            });
+
+            document.getElementById('fireworks-btn').addEventListener('click', () => {
+                soundEngine.playChord();
+                launchBurst(W * 0.25, H * 0.3, 45);
+                setTimeout(() => launchBurst(W * 0.75, H * 0.28, 45), 220);
+                setTimeout(() => launchBurst(W * 0.5, H * 0.22, 60), 460);
+            });
+
+            /* ============================================================
+               8. ЗАПУСК ПРИ ЗАГРУЗКЕ
+            ============================================================ */
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                initSnow();
+            });
+
+            window.onload = function () {
+                resizeCanvas();
+                initSnow();
+                animateCanvas();
+                tickTimer();
+                updateLockUI();
+                setInterval(tickTimer, 1000);
+            };
+        })();
     </script>
 </body>
 </html>
